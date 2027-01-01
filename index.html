@@ -17,12 +17,28 @@
   header p { color: #666; }
   ul { padding-left: 24px; }
   li { margin-bottom: 6px; }
+  /* feature-packing：行李清单表格样式 */
+  .edition { font-weight: bold; color: #2b6cb0; }
+  table.packing {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 12px;
+  }
+  table.packing th, table.packing td {
+    border: 1px solid #cbd5e0;
+    padding: 10px 14px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.packing th { background: #edf2f7; }
+  table.packing td.cat { font-weight: bold; white-space: nowrap; }
 </style>
 </head>
 <body>
 <header>
   <h1>我的旅行计划</h1>
   <p>一场说走就走的旅行，从认真准备开始。</p>
+  <p class="edition">—— 行李清单版：出发前按类别逐项打包</p>
 </header>
 <main>
   <section>
@@ -40,6 +56,32 @@
       <li>第 2 天：灵隐寺 → 龙井村茶园半日游</li>
       <li>第 3 天：返程，整理照片与游记</li>
     </ul>
+  </section>
+  <section>
+    <h2>旅行行李清单</h2>
+    <table class="packing">
+      <tr><th>类别</th><th>携带物品</th><th>用途</th></tr>
+      <tr>
+        <td class="cat">证件财务</td>
+        <td>身份证、学生证、少量现金、交通卡</td>
+        <td>出行核验身份、购票与日常支付</td>
+      </tr>
+      <tr>
+        <td class="cat">衣物洗漱</td>
+        <td>换洗衣物 3 套、薄外套、牙刷毛巾、遮阳帽</td>
+        <td>应对昼夜温差与户外日晒</td>
+      </tr>
+      <tr>
+        <td class="cat">电子设备</td>
+        <td>手机、充电器、充电宝、耳机</td>
+        <td>途中拍照导航、联络与娱乐</td>
+      </tr>
+      <tr>
+        <td class="cat">常用药品</td>
+        <td>创可贴、晕车药、肠胃药、防晒霜</td>
+        <td>应急处理与基础防护</td>
+      </tr>
+    </table>
   </section>
 </main>
 </body>
