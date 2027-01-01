@@ -12,6 +12,7 @@
     --text:    #2d3748;
     --muted:   #718096;
     --bg:      #f7fafc;
+    --card:    #ffffff;
   }
   body {
     font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
@@ -36,8 +37,38 @@
     padding-left: 12px;
     margin-top: 36px;
   }
-  ul { padding-left: 24px; }
-  li { margin-bottom: 8px; }
+  /* feature-ui 优化三：卡片式布局——分块卡片 + 网格 + 统一间距 */
+  section {
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(45, 55, 72, 0.08);
+    padding: 20px 24px 24px;
+    margin-top: 24px;
+  }
+  .dest-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .dest-grid li {
+    background: var(--bg);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .dest-grid b { display: block; color: var(--primary); font-size: 17px; margin-bottom: 4px; }
+  .trip-list { list-style: none; padding: 0; margin: 0; }
+  .trip-list li {
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    background: var(--bg);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 8px 8px 0;
+  }
+  .trip-list li:last-child { margin-bottom: 0; }
 </style>
 </head>
 <body>
@@ -48,18 +79,18 @@
 <main>
   <section>
     <h2>旅行目的地</h2>
-    <ul>
-      <li>杭州西湖 —— 春季踏青，环湖骑行</li>
-      <li>黄山 —— 云海日出，登山徒步</li>
-      <li>厦门鼓浪屿 —— 海滨慢游，文艺小店</li>
+    <ul class="dest-grid">
+      <li><b>杭州西湖</b>春季踏青，环湖骑行</li>
+      <li><b>黄山</b>云海日出，登山徒步</li>
+      <li><b>厦门鼓浪屿</b>海滨慢游，文艺小店</li>
     </ul>
   </section>
   <section>
     <h2>行程安排</h2>
-    <ul>
-      <li>第 1 天：抵达杭州，西湖边入住，傍晚环湖散步</li>
-      <li>第 2 天：灵隐寺 → 龙井村茶园半日游</li>
-      <li>第 3 天：返程，整理照片与游记</li>
+    <ul class="trip-list">
+      <li><b>第 1 天</b>　抵达杭州，西湖边入住，傍晚环湖散步</li>
+      <li><b>第 2 天</b>　灵隐寺 → 龙井村茶园半日游</li>
+      <li><b>第 3 天</b>　返程，整理照片与游记</li>
     </ul>
   </section>
 </main>
